@@ -18,8 +18,10 @@
  * One-click LTI registration page for EduGears AI.
  *
  * Creates the LTI 1.3 tool locally in Moodle using internal APIs,
- * then registers the platform with EduGears via the admin's browser
- * (bypassing server-side firewalls).
+ * then registers the platform with EduGears via the admin's browser.
+ * EduGears still fetches this site's JWKS server-side, so the site must be
+ * reachable from the internet; otherwise the page offers the manual
+ * (testing-only, no grade passback) registration code.
  *
  * @package    local_edugears
  * @copyright  2026 EduGears AI <support@edugears.ai>

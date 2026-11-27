@@ -38,7 +38,7 @@ if ($hassiteconfig) {
             get_string('settings_heading_desc', 'local_edugears')
         ));
 
-        // One-click registration button (works behind firewalls).
+        // One-click registration button (needs the site to be reachable from the internet).
         $registerurl = new moodle_url('/local/edugears/register.php');
         $settings->add(new admin_setting_description(
             'local_edugears/register_display',

@@ -10,19 +10,21 @@ Watch the setup video for a step-by-step walkthrough: [EduGears AI Moodle Setup]
 
 Pick **one** of the two options below, not both. Using both creates two EduGears AI tools on your Moodle site, each with its own separate EduGears AI registration.
 
-### Option 1: Plugin Registration (Recommended for Firewalled Sites)
+Both options need your Moodle to be **reachable from the internet**: EduGears AI checks your site's LTI keys during registration and sends grades back to your gradebook.
 
-If your Moodle site is behind a firewall or cannot be reached from the internet, **install this plugin** and use the one-click registration:
+### Option 1: Plugin Registration (Recommended)
+
+**Install this plugin** and use the one-click registration:
 
 1. Install this plugin (ZIP upload or extract to `/local/edugears/`)
 2. Go to **Site Administration → Notifications** to complete the installation
 3. Click the **Register EduGears AI** button in the install notification (or go to **Plugins → Local plugins → EduGears AI LTI**)
-4. Done! The tool is created locally and registered with EduGears through your browser — no server-side network access required. It is active and in the activity chooser straight away.
+4. Done! The tool is created locally and your site is registered with EduGears AI from your browser. It is active and in the activity chooser straight away.
 5. The success screen shows your claim code and a **Create your EduGears AI account** button. Create the account to manage billing and see usage. You do not need the Registration URL (Option 2) as well.
 
-### Option 2: URL Registration (Requires Outbound Access)
+### Option 2: URL Registration (No Plugin)
 
-If your Moodle server has open internet access, you can register without installing the plugin:
+You can also register without installing the plugin:
 
 1. Go to **Site Administration → Plugins → Activity modules → External tool → Manage tools**
 2. Paste `https://lti-api.edugears.ai/lti/register` in the Tool URL field
@@ -30,13 +32,15 @@ If your Moodle server has open internet access, you can register without install
 4. Click **Activate** on the EduGears AI tool
 5. Done!
 
-> **Note:** This method requires EduGears AI (a cloud service) to reach your Moodle server during registration. It will not work if your Moodle is behind a firewall, on `localhost`, or on a private network. Use Option 1 (plugin) in those cases.
+### Moodle on a private network?
+
+Neither option works if EduGears AI (a cloud service) can't reach your Moodle server — for example behind a firewall, on `localhost`, or on a private network. In that case the plugin's register page gives you a registration code to paste at https://lti-api.edugears.ai/portal/register-manual. That manual registration is **for testing only**: launches work, but grades can't be sent back to a Moodle our servers can't reach. For live courses, make your Moodle reachable from the internet.
 
 For detailed instructions with screenshots, visit: **https://lti.edugears.ai/setup**
 
 ## What Does This Plugin Do?
 
-This plugin provides a **one-click LTI registration** that works even behind firewalls. It creates the LTI 1.3 tool directly in Moodle using internal APIs and registers your site with EduGears via your browser. It also adds a settings page under Site Administration → Plugins → Local plugins → EduGears AI LTI. It does **not** create any database tables or modify your Moodle database schema.
+This plugin provides a **one-click LTI registration**. It creates the LTI 1.3 tool directly in Moodle using internal APIs and registers your site with EduGears AI from your browser. It also adds a settings page under Site Administration → Plugins → Local plugins → EduGears AI LTI. It does **not** create any database tables or modify your Moodle database schema.
 
 ## Features
 
@@ -55,8 +59,7 @@ This plugin provides a **one-click LTI registration** that works even behind fir
 
 - Moodle 4.0 or later for plugin installation (Moodle 3.10+ for URL registration without plugin)
 - Site administrator access
-- **For URL registration (Option 2):** Your Moodle must be publicly accessible (reachable from the internet)
-- **For plugin registration (Option 1):** No server-side network access required — works behind firewalls
+- Your Moodle must be reachable from the internet (both options). A Moodle that isn't can only be registered manually, for testing, with no grade passback (see *Moodle on a private network?* above)
 
 ## Plugin Installation (Optional)
 
